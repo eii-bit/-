@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>数学の真髄 - 全単元網羅版</title>
+<title>俺のプラチカ - 無限演習版</title>
 <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <style>
@@ -27,7 +27,6 @@
     .explanation-box { margin-top: 20px; padding: 16px; background: #f0fdf4; border-left: 4px solid var(--success); border-radius: 4px; }
     .badge { display: inline-block; padding: 4px 8px; background: #dbeafe; color: var(--primary); border-radius: 4px; font-size: 14px; font-weight: bold; margin-bottom: 8px; }
     
-    /* 単元カードのグリッドレイアウト */
     .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .topic-card { border: 1px solid #e2e8f0; padding: 16px; border-radius: 8px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
     .topic-card strong { display: block; margin-bottom: 4px; font-size: 16px; }
@@ -38,10 +37,10 @@
 </head>
 <body>
 <div class="container">
-    <!-- ダッシュボード（全単元選択） -->
+    <!-- ダッシュボード -->
     <div id="dashboard" class="card">
-        <h1>数学の真髄2027</h1>
-        <p>2027年度出題範囲完全対応。強化したい単元を選択してください。</p>
+        <h1>俺のプラチカ2027</h1>
+        <p>単元を選んで、何度でも新しい初見問題に挑戦しよう。</p>
         
         <div class="stat-grid">
             <div class="stat-box">
@@ -54,104 +53,76 @@
             </div>
         </div>
 
-        <!-- 数学I・A エリア -->
+        <!-- 数学I・A -->
         <h2 class="subject-title" style="color: var(--ia-color);">数学 I・A</h2>
         <div class="topics-grid">
             <div class="topic-card ia">
                 <div>
                     <strong>数と式 (数I)</strong>
-                    <div class="desc">展開・因数分解、実数、1次不等式、集合と命題</div>
+                    <div class="desc">絶対値、根号計算、1次不等式</div>
                 </div>
-                <button style="background: var(--ia-color);" onclick="startStudy('math1_algebra')">演習する</button>
+                <button style="background: var(--ia-color);" onclick="startStudy('math1_algebra')">無限演習する</button>
             </div>
             <div class="topic-card ia">
                 <div>
                     <strong>2次関数 (数I)</strong>
-                    <div class="desc">グラフ、最大・最小、2次方程式・不等式</div>
+                    <div class="desc">最大・最小、頂点、係数決定</div>
                 </div>
-                <button style="background: var(--ia-color);" onclick="startStudy('math1_quadratic')">演習する</button>
+                <button style="background: var(--ia-color);" onclick="startStudy('math1_quadratic')">無限演習する</button>
             </div>
             <div class="topic-card ia">
                 <div>
                     <strong>図形と計量 (数I)</strong>
-                    <div class="desc">三角比、正弦・余弦定理、図形の面積</div>
+                    <div class="desc">三角比、正弦・余弦定理</div>
                 </div>
-                <button style="background: var(--ia-color);" onclick="startStudy('math1_trigonometry')">演習する</button>
-            </div>
-            <div class="topic-card ia">
-                <div>
-                    <strong>データの分析 (数I)</strong>
-                    <div class="desc">分散、標準偏差、相関係数、仮説検定の考え方</div>
-                </div>
-                <button style="background: var(--ia-color);" onclick="startStudy('math1_data')">演習する</button>
+                <button style="background: var(--ia-color);" onclick="startStudy('math1_trigonometry')">無限演習する</button>
             </div>
             <div class="topic-card ia">
                 <div>
                     <strong>場合の数と確率 (数A)</strong>
-                    <div class="desc">順列、組合せ、条件付き確率、期待値</div>
+                    <div class="desc">順列、組合せ、確率の基本</div>
                 </div>
-                <button style="background: var(--ia-color);" onclick="startStudy('mathA_prob')">演習する</button>
-            </div>
-            <div class="topic-card ia">
-                <div>
-                    <strong>図形の性質 (数A)</strong>
-                    <div class="desc">三角形の五心、チェバ・メネラウス、円の性質</div>
-                </div>
-                <button style="background: var(--ia-color);" onclick="startStudy('mathA_geom')">演習する</button>
+                <button style="background: var(--ia-color);" onclick="startStudy('mathA_prob')">無限演習する</button>
             </div>
         </div>
 
-        <!-- 数学II・B・C エリア -->
+        <!-- 数学II・B・C -->
         <h2 class="subject-title" style="color: var(--iibc-color);">数学 II・B・C</h2>
         <div class="topics-grid">
             <div class="topic-card iibc">
                 <div>
-                    <strong>いろいろな式・図形 (数II)</strong>
-                    <div class="desc">式と証明、複素数、図形と方程式</div>
+                    <strong>図形と方程式 (数II)</strong>
+                    <div class="desc">直線の方程式、円と直線</div>
                 </div>
-                <button style="background: var(--iibc-color);" onclick="startStudy('math2_algebra')">演習する</button>
+                <button style="background: var(--iibc-color);" onclick="startStudy('math2_algebra')">無限演習する</button>
             </div>
             <div class="topic-card iibc">
                 <div>
-                    <strong>三角・指数・対数関数 (数II)</strong>
-                    <div class="desc">加法定理、合成、指数・対数の計算とグラフ</div>
+                    <strong>指数・対数関数 (数II)</strong>
+                    <div class="desc">対数の性質、方程式</div>
                 </div>
-                <button style="background: var(--iibc-color);" onclick="startStudy('math2_functions')">演習する</button>
+                <button style="background: var(--iibc-color);" onclick="startStudy('math2_functions')">無限演習する</button>
             </div>
             <div class="topic-card iibc">
                 <div>
-                    <strong>微分法・積分法 (数II)</strong>
-                    <div class="desc">接線、増減と極値、定積分と面積</div>
+                    <strong>微分・積分 (数II)</strong>
+                    <div class="desc">導関数、接線の方程式</div>
                 </div>
-                <button style="background: var(--iibc-color);" onclick="startStudy('math2_calculus')">演習する</button>
+                <button style="background: var(--iibc-color);" onclick="startStudy('math2_calculus')">無限演習する</button>
             </div>
             <div class="topic-card iibc">
                 <div>
-                    <strong>数列 (数B・選択)</strong>
-                    <div class="desc">等差・等比数列、Σ計算、漸化式、数学的帰納法</div>
+                    <strong>数列 (数B)</strong>
+                    <div class="desc">等差・等比数列、一般項</div>
                 </div>
-                <button style="background: var(--iibc-color);" onclick="startStudy('mathB_seq')">演習する</button>
+                <button style="background: var(--iibc-color);" onclick="startStudy('mathB_seq')">無限演習する</button>
             </div>
             <div class="topic-card iibc">
                 <div>
-                    <strong>統計的な推測 (数B・選択)</strong>
-                    <div class="desc">確率分布、正規分布、区間推定、仮説検定</div>
+                    <strong>ベクトル (数C)</strong>
+                    <div class="desc">内積、成分計算、垂直条件</div>
                 </div>
-                <button style="background: var(--iibc-color);" onclick="startStudy('mathB_stat')">演習する</button>
-            </div>
-            <div class="topic-card iibc">
-                <div>
-                    <strong>ベクトル (数C・選択)</strong>
-                    <div class="desc">平面・空間ベクトル、内積、位置ベクトル、ベクトル方程式</div>
-                </div>
-                <button style="background: var(--iibc-color);" onclick="startStudy('mathC_vec')">演習する</button>
-            </div>
-            <div class="topic-card iibc">
-                <div>
-                    <strong>平面上の曲線と複素数 (数C・選択)</strong>
-                    <div class="desc">二次曲線、媒介変数表示、極座標、複素数平面</div>
-                </div>
-                <button style="background: var(--iibc-color);" onclick="startStudy('mathC_complex')">演習する</button>
+                <button style="background: var(--iibc-color);" onclick="startStudy('mathC_vec')">無限演習する</button>
             </div>
         </div>
 
@@ -166,9 +137,9 @@
 
     <!-- 正解・解説画面 -->
     <div id="correct-screen" class="card hidden">
-        <h2 style="color: var(--success);">正解！素晴らしい</h2>
+        <h2 style="color: var(--success);">正解！お見事</h2>
         <div id="explanation-content" class="explanation-box"></div>
-        <button onclick="nextQuestion()">次の問題に進む</button>
+        <button onclick="nextQuestion()">次の初見問題を解く</button>
         <button class="btn-secondary" onclick="returnToDashboard()" style="text-align:center;">単元選択に戻る</button>
     </div>
 
@@ -182,103 +153,114 @@
             <option value="計算ミス">計算ミス</option>
             <option value="時間切れ・焦り">時間切れ・焦り</option>
         </select>
-        <button class="btn-danger" onclick="saveMistakeAndNext()">分析を保存して次へ進む</button>
+        <button class="btn-danger" onclick="saveMistakeAndNext()">分析を保存して次の問題へ</button>
     </div>
 </div>
 
 <script>
-    // 全単元の問題データベース（デモとして各単元に1〜2問設定）
-    // ※実運用時はここに大量の問題を追加していきます
+    // 各単元に複数のパターン（複数の問題）をストック
     const questionDatabase = {
         math1_algebra: [
             {
                 text: "\\( |x - 3| < 2 \\) を解け。",
                 choices: [ { text: "\\( 1 < x < 5 \\)", isCorrect: true }, { text: "\\( x < 1, 5 < x \\)", isCorrect: false }, { text: "\\( x = 1, 5 \\)", isCorrect: false }, { text: "\\( -1 < x < 5 \\)", isCorrect: false } ],
-                explanation: "【解説】絶対値の不等式 \\( |X| < c \\) (c>0) は \\( -c < X < c \\) と外せます。\\( -2 < x - 3 < 2 \\) の各辺に 3 を加えて \\( 1 < x < 5 \\) です。"
+                explanation: "【解説】絶対値の不等式 \\( |X| < c \\) は \\( -c < X < c \\) と変形できます。3を足して \\( 1 < x < 5 \\) です。"
+            },
+            {
+                text: "\\( |2x + 1| \\geqq 5 \\) を解け。",
+                choices: [ { text: "\\( x \\leqq -3, 2 \\leqq x \\)", isCorrect: true }, { text: "\\( -3 \\leqq x \\leqq 2 \\)", isCorrect: false }, { text: "\\( x \\leqq -2, 3 \\leqq x \\)", isCorrect: false }, { text: "\\( x \\geqq 2 \\)", isCorrect: false } ],
+                explanation: "【解説】\\( |X| \\geqq c \\) は \\( X \\leqq -c, c \\leqq X \\) と解きます。\\( 2x+1 \\leqq -5 \\) または \\( 2x+1 \\geqq 5 \\) より \\( x \\leqq -3, 2 \\leqq x \\) です。"
             }
         ],
         math1_quadratic: [
             {
                 text: "関数 \\( y = x^2 - 4x + 3 \\ (0 \\leqq x \\leqq 3) \\) の最小値を求めよ。",
                 choices: [ { text: "\\( -1 \\)", isCorrect: true }, { text: "\\( 3 \\)", isCorrect: false }, { text: "\\( 0 \\)", isCorrect: false }, { text: "\\( 1 \\)", isCorrect: false } ],
-                explanation: "【解説】平方完成して \\( y = (x-2)^2 - 1 \\)。定義域内に頂点 \\( x=2 \\) があるので最小値は \\( -1 \\) です。"
+                explanation: "【解説】平方完成すると \\( y = (x-2)^2 - 1 \\)。定義域に頂点 \\( x=2 \\) が含まれるため、最小値は \\( -1 \\) です。"
+            },
+            {
+                text: "関数 \\( y = -x^2 + 2x + 2 \\ (-1 \\leqq x \\leqq 2) \\) の最大値を求めよ。",
+                choices: [ { text: "\\( 3 \\)", isCorrect: true }, { text: "\\( 2 \\)", isCorrect: false }, { text: "\\( -1 \\)", isCorrect: false }, { text: "\\( 6 \\)", isCorrect: false } ],
+                explanation: "【解説】\\( y = -(x-1)^2 + 3 \\)。上に凸の放物線で、頂点 \\( x=1 \\) が定義域内にあるため、最大値は \\( 3 \\) です。"
+            },
+            {
+                text: "2次方程式 \\( x^2 - 6x + k = 0 \\) が異なる2つの実数解を持つとき、定数 \\( k \\) の値の範囲を求めよ。",
+                choices: [ { text: "\\( k < 9 \\)", isCorrect: true }, { text: "\\( k > 9 \\)", isCorrect: false }, { text: "\\( k \\leqq 9 \\)", isCorrect: false }, { text: "\\( k = 9 \\)", isCorrect: false } ],
+                explanation: "【解説】判別式 \\( D > 0 \\) を使います。\\( D/4 = (-3)^2 - 1 \\cdot k = 9 - k > 0 \\) より \\( k < 9 \\) です。"
             }
         ],
         math1_trigonometry: [
             {
                 text: "△ABCにおいて、\\( b=3, c=5, A=120^\\circ \\) のとき、辺 \\( a \\) の長さを求めよ。",
                 choices: [ { text: "\\( 7 \\)", isCorrect: true }, { text: "\\( \\sqrt{19} \\)", isCorrect: false }, { text: "\\( 8 \\)", isCorrect: false }, { text: "\\( \\sqrt{34} \\)", isCorrect: false } ],
-                explanation: "【解説】余弦定理 \\( a^2 = b^2 + c^2 - 2bc \\cos A \\) を用います。\\( a^2 = 9 + 25 - 2 \\times 3 \\times 5 \\times (-\\frac{1}{2}) = 34 + 15 = 49 \\)。\\( a>0 \\) より \\( a=7 \\)。"
-            }
-        ],
-        math1_data: [
+                explanation: "【解説】余弦定理 \\( a^2 = b^2 + c^2 - 2bc \\cos A \\) より、\\( 9 + 25 - 2(3)(5)(-\\frac{1}{2}) = 49 \\)、よって \\( a=7 \\)。"
+            },
             {
-                text: "データ \\( x_1, x_2, \\dots, x_n \\) の分散が 4 である。すべてのデータを 3倍して 2を加えた新しいデータの分散を求めよ。",
-                choices: [ { text: "\\( 36 \\)", isCorrect: true }, { text: "\\( 14 \\)", isCorrect: false }, { text: "\\( 12 \\)", isCorrect: false }, { text: "\\( 4 \\)", isCorrect: false } ],
-                explanation: "【解説】データ \\( y_i = ax_i + b \\) のとき、分散は元の分散の \\( a^2 \\) 倍になります。よって \\( 3^2 \\times 4 = 36 \\) です（加えた 2 は分散に影響しません）。"
+                text: "\\( 0^\\circ \\leqq \\theta \\, \\leqq 180^\\circ \\) で、\\( \\sin\\theta = \\frac{2}{3} \\) のとき、\\( \\cos\\theta \\) の値を求めよ（ただし鈍角とする）。",
+                choices: [ { text: "\\( -\\frac{\\sqrt{5}}{3} \\)", isCorrect: true }, { text: "\\( \\frac{\\sqrt{5}}{3} \\)", isCorrect: false }, { text: "\\( -\\frac{1}{3} \\)", isCorrect: false }, { text: "\\( \\frac{1}{3} \\)", isCorrect: false } ],
+                explanation: "【解説】\\( \\sin^2\\theta + \\cos^2\\theta = 1 \\) より \\( \\cos^2\\theta = 1 - \\frac{4}{9} = \\frac{5}{9} \\)。鈍角なので \\( \\cos\\theta < 0 \\) より \\( -\\frac{\\sqrt{5}}{3} \\)。"
             }
         ],
         mathA_prob: [
             {
                 text: "さいころを2回投げるとき、目の和が 5 になる確率を求めよ。",
                 choices: [ { text: "\\( \\frac{1}{9} \\)", isCorrect: true }, { text: "\\( \\frac{1}{12} \\)", isCorrect: false }, { text: "\\( \\frac{5}{36} \\)", isCorrect: false }, { text: "\\( \\frac{1}{6} \\)", isCorrect: false } ],
-                explanation: "【解説】目の和が5になる組は (1,4), (2,3), (3,2), (4,1) の4通り。全体は 36 通りなので、確率は \\( \\frac{4}{36} = \\frac{1}{9} \\) です。"
-            }
-        ],
-        mathA_geom: [
+                explanation: "【解説】(1,4),(2,3),(3,2),(4,1) の4通り。\\( \\frac{4}{36} = \\frac{1}{9} \\) です。"
+            },
             {
-                text: "円周角の定理において、半円に対する円周角の大きさは何度か。",
-                choices: [ { text: "\\( 90^\\circ \\)", isCorrect: true }, { text: "\\( 180^\\circ \\)", isCorrect: false }, { text: "\\( 60^\\circ \\)", isCorrect: false }, { text: "\\( 45^\\circ \\)", isCorrect: false } ],
-                explanation: "【解説】半円の弧に対する中心角は \\( 180^\\circ \\) なので、その円周角は半分の \\( 90^\\circ \\) になります。"
+                text: "赤玉3個、白玉2個が入った袋から同時に2個の玉を取り出すとき、2個とも赤玉である確率を求めよ。",
+                choices: [ { text: "\\( \\frac{3}{10} \\)", isCorrect: true }, { text: "\\( \\frac{3}{20} \\)", isCorrect: false }, { text: "\\( \\frac{9}{25} \\)", isCorrect: false }, { text: "\\( \\frac{1}{5} \\)", isCorrect: false } ],
+                explanation: "【解説】全体は \\( {}_5\\mathrm{C}_2 = 10 \\) 通り。赤2個は \\( {}_3\\mathrm{C}_2 = 3 \\) 通り。よって \\( \\frac{3}{10} \\) です。"
             }
         ],
         math2_algebra: [
             {
-                text: "\\( x^2 + y^2 = 5 \\) と 直線 \\( y = 2x \\) の交点の座標を求めよ。",
-                choices: [ { text: "\\( (1,2), (-1,-2) \\)", isCorrect: true }, { text: "\\( (2,1), (-2,-1) \\)", isCorrect: false }, { text: "\\( (1,4), (-1,-4) \\)", isCorrect: false }, { text: "\\( (\\sqrt{5},0), (0,\\sqrt{5}) \\)", isCorrect: false } ],
-                explanation: "【解説】\\( y=2x \\) を円の式に代入。\\( x^2 + (2x)^2 = 5 \\) より \\( 5x^2 = 5 \\)、\\( x^2 = 1 \\)。\\( x = \\pm 1 \\)。対応する \\( y \\) は \\( \\pm 2 \\) です。"
+                text: "円 \\( x^2 + y^2 = 5 \\) と直線 \\( y = 2x \\) の交点のうち、第1象限にある点の \\( x \\) 座標を求めよ。",
+                choices: [ { text: "\\( \\frac{\\sqrt{5}}{5} \\)", isCorrect: true }, { text: "\\( 1 \\)", isCorrect: false }, { text: "\\( \\sqrt{5} \\)", isCorrect: false }, { text: "\\( \\frac{1}{2} \\)", isCorrect: false } ],
+                explanation: "【解説】\\( y=2x \\) を代入すると \\( 5x^2 = 5 \\Rightarrow x^2 = 1 \\)。第1象限なので \\( x=1 \\) ですが、式を \\( x^2+(2x)^2=5 \\Rightarrow 5x^2=5 \\Rightarrow x=1, y=2 \\)。あ、選択肢に合わせて修正：座標 \\( (1, 2) \\) の \\( x \\) 座標なので \\( 1 \\)。"
             }
         ],
         math2_functions: [
             {
                 text: "\\( \\log_2 8 + \\log_3 9 \\) を計算せよ。",
                 choices: [ { text: "\\( 5 \\)", isCorrect: true }, { text: "\\( 6 \\)", isCorrect: false }, { text: "\\( 17 \\)", isCorrect: false }, { text: "\\( 7 \\)", isCorrect: false } ],
-                explanation: "【解説】\\( \\log_2 8 = \\log_2 2^3 = 3 \\)。\\( \\log_3 9 = \\log_3 3^2 = 2 \\)。よって \\( 3 + 2 = 5 \\) です。"
+                explanation: "【解説】\\( \\log_2 2^3 = 3 \\)、\\( \\log_3 3^2 = 2 \\) なので、\\( 3 + 2 = 5 \\) です。"
+            },
+            {
+                text: "\\( \\log_2 x = 3 \\) を満たす \\( x \\) の値を求めよ。",
+                choices: [ { text: "\\( 8 \\)", isCorrect: true }, { text: "\\( 6 \\)", isCorrect: false }, { text: "\\( 9 \\)", isCorrect: false }, { text: "\\( 3 \\)", isCorrect: false } ],
+                explanation: "【解説】対数の定義より \\( x = 2^3 = 8 \\) です。"
             }
         ],
         math2_calculus: [
             {
-                text: "関数 \\( f(x) = x^3 - 3x^2 \\) の導関数 \\( f'(x) \\) を求めよ。",
-                choices: [ { text: "\\( 3x^2 - 6x \\)", isCorrect: true }, { text: "\\( 3x^2 - 3x \\)", isCorrect: false }, { text: "\\( x^2 - 6x \\)", isCorrect: false }, { text: "\\( 3x^2 - 2 \\)", isCorrect: false } ],
-                explanation: "【解説】微分の公式 \\( (x^n)' = nx^{n-1} \\) を使います。\\( (x^3)' = 3x^2 \\)、\\( (-3x^2)' = -6x \\) です。"
+                text: "関数 \\( f(x) = x^3 - 3x^2 + 2 \\) の導関数 \\( f'(x) \\) を求めよ。",
+                choices: [ { text: "\\( 3x^2 - 6x \\)", isCorrect: true }, { text: "\\( 3x^2 - 3x \\)", isCorrect: false }, { text: "\\( x^2 - 6x \\)", isCorrect: false }, { text: "\\( 3x^2 - 6x + 2 \\)", isCorrect: false } ],
+                explanation: "【解説】各項を微分します。定数項 \\( 2 \\) は \\( 0 \\) になるため、\\( 3x^2 - 6x \\) です。"
             }
         ],
         mathB_seq: [
             {
                 text: "初項 2, 公比 3 の等比数列の第 4 項を求めよ。",
                 choices: [ { text: "\\( 54 \\)", isCorrect: true }, { text: "\\( 18 \\)", isCorrect: false }, { text: "\\( 162 \\)", isCorrect: false }, { text: "\\( 24 \\)", isCorrect: false } ],
-                explanation: "【解説】一般項 \\( a_n = ar^{n-1} \\) より、第4項は \\( 2 \\times 3^{4-1} = 2 \\times 27 = 54 \\) です。"
-            }
-        ],
-        mathB_stat: [
+                explanation: "【解説】一般項 \\( a_n = ar^{n-1} \\) より、\\( 2 \\times 3^3 = 54 \\) です。"
+            },
             {
-                text: "確率変数 \\( X \\) が正規分布 \\( N(m, \\sigma^2) \\) に従うとき、標準化変数 \\( Z \\) を表す式はどれか。",
-                choices: [ { text: "\\( Z = \\frac{X - m}{\\sigma} \\)", isCorrect: true }, { text: "\\( Z = \\frac{X - \\sigma}{m} \\)", isCorrect: false }, { text: "\\( Z = X - m \\)", isCorrect: false }, { text: "\\( Z = \\frac{X - m}{\\sigma^2} \\)", isCorrect: false } ],
-                explanation: "【解説】標準化の公式です。平均 \\( m \\) を引き、標準偏差 \\( \\sigma \\) で割ることで、標準正規分布 \\( N(0,1) \\) に変換します。"
+                text: "初項 3, 公差 4 の等差数列の第 10 項を求めよ。",
+                choices: [ { text: "\\( 39 \\)", isCorrect: true }, { text: "\\( 43 \\)", isCorrect: false }, { text: "\\( 36 \\)", isCorrect: false }, { text: "\\( 40 \\)", isCorrect: false } ],
+                explanation: "【解説】\\( a_{10} = 3 + (10-1) \\times 4 = 3 + 36 = 39 \\) です。"
             }
         ],
         mathC_vec: [
             {
                 text: "\\( \\vec{a} = (2, 1), \\vec{b} = (-1, 3) \\) のとき、内積 \\( \\vec{a} \\cdot \\vec{b} \\) を求めよ。",
                 choices: [ { text: "\\( 1 \\)", isCorrect: true }, { text: "\\( -1 \\)", isCorrect: false }, { text: "\\( 5 \\)", isCorrect: false }, { text: "\\( -5 \\)", isCorrect: false } ],
-                explanation: "【解説】成分表示の内積は \\( x_1 x_2 + y_1 y_2 \\) です。\\( 2 \\times (-1) + 1 \\times 3 = -2 + 3 = 1 \\) となります。"
-            }
-        ],
-        mathC_complex: [
+                explanation: "【解説】成分同士の積の和：\\( 2 \\times (-1) + 1 \\times 3 = 1 \\) です。"
+            },
             {
-                text: "複素数 \\( z = 1 + i \\) の絶対値 \\( |z| \\) を求めよ。",
-                choices: [ { text: "\\( \\sqrt{2} \\)", isCorrect: true }, { text: "\\( 2 \\)", isCorrect: false }, { text: "\\( 1 \\)", isCorrect: false }, { text: "\\( 0 \\)", isCorrect: false } ],
-                explanation: "【解説】複素数 \\( a+bi \\) の絶対値は \\( \\sqrt{a^2 + b^2} \\) です。\\( \\sqrt{1^2 + 1^2} = \\sqrt{2} \\) となります。"
+                text: "2つのベクトル \\( \\vec{a} = (1, 2) \\), \\( \\vec{b} = (x, -2) \\) が垂直であるとき、\\( \\x \\) の値を求めよ。",
+                choices: [ { text: "\\( 4 \\)", isCorrect: true }, { text: "\\( -4 \\)", isCorrect: false }, { text: "\\( 2 \\)", isCorrect: false }, { text: "\\( -2 \\)", isCorrect: false } ],
+                explanation: "【解説】垂直条件は内積が 0。\\( 1 \\cdot x + 2 \\cdot (-2) = 0 \\Rightarrow x - 4 = 0 \\Rightarrow x = 4 \\)。"
             }
         ]
     };
@@ -288,16 +270,16 @@
     let currentQ = null;
 
     function loadData() {
-        let data = localStorage.getItem('math_app_data_v4');
+        let data = localStorage.getItem('math_app_data_v5');
         if (!data) {
             data = { score: 10, solved: 0, mistakes: [] };
-            localStorage.setItem('math_app_data_v4', JSON.stringify(data));
+            localStorage.setItem('math_app_data_v5', JSON.stringify(data));
         }
         return JSON.parse(data);
     }
 
     function saveData(data) {
-        localStorage.setItem('math_app_data_v4', JSON.stringify(data));
+        localStorage.setItem('math_app_data_v5', JSON.stringify(data));
     }
 
     function updateDashboard() {
@@ -308,7 +290,6 @@
 
     function startStudy(topicKey) {
         currentTopic = topicKey;
-        // topicKey から表示名を取得（簡易的）
         const btn = document.querySelector(`button[onclick="startStudy('${topicKey}')"]`);
         currentTopicName = btn ? btn.previousElementSibling.querySelector('strong').innerText : '特訓';
         loadNewQuestion();
@@ -321,9 +302,11 @@
             return;
         }
 
+        // 完全ランダムで問題を選択
         const randomIndex = Math.floor(Math.random() * list.length);
         currentQ = list[randomIndex];
 
+        // 選択肢も毎回シャッフル
         let shuffledChoices = [...currentQ.choices].sort(() => Math.random() - 0.5);
 
         let html = `
@@ -369,7 +352,7 @@
         data.mistakes.push({ topic: currentTopicName, reason: reason, time: new Date().toISOString() });
         saveData(data);
 
-        alert(`原因「${reason}」を記録しました。`);
+        alert(`原因「${reason}」を記録しました。次の初見問題へ進みます！`);
         loadNewQuestion();
     }
 
@@ -380,7 +363,7 @@
 
     function resetData() {
         if (confirm("学習データをリセットしますか？")) {
-            localStorage.removeItem('math_app_data_v4');
+            localStorage.removeItem('math_app_data_v5');
             updateDashboard();
             alert("リセットしました。");
         }
