@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>俺のプラチカ - 無限演習版</title>
+<title>みんなのプラチカ - 無限自動生成版</title>
 <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <style>
@@ -37,10 +37,9 @@
 </head>
 <body>
 <div class="container">
-    <!-- ダッシュボード -->
     <div id="dashboard" class="card">
-        <h1>俺のプラチカ2027</h1>
-        <p>単元を選んで、何度でも新しい初見問題に挑戦しよう。</p>
+        <h1>みんなのプラチカ</h1>
+        <p>自動生成エンジン搭載：何度でも無限に新しい初見問題に挑戦できます。</p>
         
         <div class="stat-grid">
             <div class="stat-box">
@@ -53,75 +52,46 @@
             </div>
         </div>
 
-        <!-- 数学I・A -->
         <h2 class="subject-title" style="color: var(--ia-color);">数学 I・A</h2>
         <div class="topics-grid">
             <div class="topic-card ia">
-                <div>
-                    <strong>数と式 (数I)</strong>
-                    <div class="desc">絶対値、根号計算、1次不等式</div>
-                </div>
+                <div><strong>数と式 (数I)</strong><div class="desc">絶対値の不等式・自動生成</div></div>
                 <button style="background: var(--ia-color);" onclick="startStudy('math1_algebra')">無限演習する</button>
             </div>
             <div class="topic-card ia">
-                <div>
-                    <strong>2次関数 (数I)</strong>
-                    <div class="desc">最大・最小、頂点、係数決定</div>
-                </div>
+                <div><strong>2次関数 (数I)</strong><div class="desc">最大・最小値問題・自動生成</div></div>
                 <button style="background: var(--ia-color);" onclick="startStudy('math1_quadratic')">無限演習する</button>
             </div>
             <div class="topic-card ia">
-                <div>
-                    <strong>図形と計量 (数I)</strong>
-                    <div class="desc">三角比、正弦・余弦定理</div>
-                </div>
+                <div><strong>図形と計量 (数I)</strong><div class="desc">三角比・余弦定理・自動生成</div></div>
                 <button style="background: var(--ia-color);" onclick="startStudy('math1_trigonometry')">無限演習する</button>
             </div>
             <div class="topic-card ia">
-                <div>
-                    <strong>場合の数と確率 (数A)</strong>
-                    <div class="desc">順列、組合せ、確率の基本</div>
-                </div>
+                <div><strong>場合の数と確率 (数A)</strong><div class="desc">確率の基本・自動生成</div></div>
                 <button style="background: var(--ia-color);" onclick="startStudy('mathA_prob')">無限演習する</button>
             </div>
         </div>
 
-        <!-- 数学II・B・C -->
         <h2 class="subject-title" style="color: var(--iibc-color);">数学 II・B・C</h2>
         <div class="topics-grid">
             <div class="topic-card iibc">
-                <div>
-                    <strong>図形と方程式 (数II)</strong>
-                    <div class="desc">直線の方程式、円と直線</div>
-                </div>
+                <div><strong>図形と方程式 (数II)</strong><div class="desc">円と直線の交点・自動生成</div></div>
                 <button style="background: var(--iibc-color);" onclick="startStudy('math2_algebra')">無限演習する</button>
             </div>
             <div class="topic-card iibc">
-                <div>
-                    <strong>指数・対数関数 (数II)</strong>
-                    <div class="desc">対数の性質、方程式</div>
-                </div>
+                <div><strong>指数・対数関数 (数II)</strong><div class="desc">対数の計算・自動生成</div></div>
                 <button style="background: var(--iibc-color);" onclick="startStudy('math2_functions')">無限演習する</button>
             </div>
             <div class="topic-card iibc">
-                <div>
-                    <strong>微分・積分 (数II)</strong>
-                    <div class="desc">導関数、接線の方程式</div>
-                </div>
+                <div><strong>微分・積分 (数II)</strong><div class="desc">導関数の計算・自動生成</div></div>
                 <button style="background: var(--iibc-color);" onclick="startStudy('math2_calculus')">無限演習する</button>
             </div>
             <div class="topic-card iibc">
-                <div>
-                    <strong>数列 (数B)</strong>
-                    <div class="desc">等差・等比数列、一般項</div>
-                </div>
+                <div><strong>数列 (数B)</strong><div class="desc">等差・等比数列・自動生成</div></div>
                 <button style="background: var(--iibc-color);" onclick="startStudy('mathB_seq')">無限演習する</button>
             </div>
             <div class="topic-card iibc">
-                <div>
-                    <strong>ベクトル (数C)</strong>
-                    <div class="desc">内積、成分計算、垂直条件</div>
-                </div>
+                <div><strong>ベクトル (C)</strong><div class="desc">内積・垂直条件・自動生成</div></div>
                 <button style="background: var(--iibc-color);" onclick="startStudy('mathC_vec')">無限演習する</button>
             </div>
         </div>
@@ -129,21 +99,18 @@
         <button class="btn-secondary" onclick="resetData()" style="background:#ffeeee; color:#c00; margin-top:40px;">学習データをリセット</button>
     </div>
 
-    <!-- 問題出題画面 -->
     <div id="study-area" class="card hidden">
         <div id="question-container"></div>
         <button class="btn-secondary" onclick="returnToDashboard()" style="text-align:center;">単元選択に戻る</button>
     </div>
 
-    <!-- 正解・解説画面 -->
     <div id="correct-screen" class="card hidden">
         <h2 style="color: var(--success);">正解！お見事</h2>
         <div id="explanation-content" class="explanation-box"></div>
-        <button onclick="nextQuestion()">次の初見問題を解く</button>
+        <button onclick="nextQuestion()">次の新しい初見問題を解く</button>
         <button class="btn-secondary" onclick="returnToDashboard()" style="text-align:center;">単元選択に戻る</button>
     </div>
 
-    <!-- ミス分析画面 -->
     <div id="error-analysis" class="card hidden">
         <h2 style="color: var(--danger);">不正解... ミスの原因は何ですか？</h2>
         <p id="error-question-info" style="font-weight: bold;"></p>
@@ -158,111 +125,178 @@
 </div>
 
 <script>
-    // 各単元に複数のパターン（複数の問題）をストック
-    const questionDatabase = {
-        math1_algebra: [
-            {
-                text: "\\( |x - 3| < 2 \\) を解け。",
-                choices: [ { text: "\\( 1 < x < 5 \\)", isCorrect: true }, { text: "\\( x < 1, 5 < x \\)", isCorrect: false }, { text: "\\( x = 1, 5 \\)", isCorrect: false }, { text: "\\( -1 < x < 5 \\)", isCorrect: false } ],
-                explanation: "【解説】絶対値の不等式 \\( |X| < c \\) は \\( -c < X < c \\) と変形できます。3を足して \\( 1 < x < 5 \\) です。"
-            },
-            {
-                text: "\\( |2x + 1| \\geqq 5 \\) を解け。",
-                choices: [ { text: "\\( x \\leqq -3, 2 \\leqq x \\)", isCorrect: true }, { text: "\\( -3 \\leqq x \\leqq 2 \\)", isCorrect: false }, { text: "\\( x \\leqq -2, 3 \\leqq x \\)", isCorrect: false }, { text: "\\( x \\geqq 2 \\)", isCorrect: false } ],
-                explanation: "【解説】\\( |X| \\geqq c \\) は \\( X \\leqq -c, c \\leqq X \\) と解きます。\\( 2x+1 \\leqq -5 \\) または \\( 2x+1 \\geqq 5 \\) より \\( x \\leqq -3, 2 \\leqq x \\) です。"
+    function rand(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // ランダムな数値を組み込んで「毎回完全に新しい問題」を動的生成する関数群
+    const generators = {
+        math1_algebra: () => {
+            let a = rand(1, 5);
+            let c = rand(2, 7);
+            let left = -c + a;
+            let right = c + a;
+            return {
+                text: `\\( |x - ${a}| < ${c} \\) を解け。`,
+                correct: `\\( ${left} < x < ${right} \\)`,
+                choices: [
+                    `\\( ${left} < x < ${right} \\)`,
+                    `\\( x < ${left}, ${right} < x \\)`,
+                    `\\( x = ${left}, ${right} \\)`,
+                    `\\( ${-left} < x < ${right} \\)`
+                ],
+                explanation: `【解説】絶対値の不等式 \\( |X| < c \\) は \\( -c < X < c \\) と変形できます。各辺に ${a} を加えると \\( ${left} < x < ${right} \\) となります。`
+            };
+        },
+        math1_quadratic: () => {
+            let p = rand(1, 4);
+            let minVal = -rand(1, 5);
+            let c = minVal + p*p;
+            return {
+                text: `関数 \\( y = x^2 - ${2*p}x + ${c} \\ (0 \\leqq x \\leqq ${p+1}) \\) の最小値を求めよ。`,
+                correct: `\\( ${minVal} \\)`,
+                choices: [
+                    `\\( ${minVal} \\)`,
+                    `\\( ${minVal + 2} \\)`,
+                    `\\( ${c} \\)`,
+                    `\\( ${minVal - 2} \\)`
+                ],
+                explanation: `【解説】平方完成すると \\( y = (x - ${p})^2 + ${minVal} \\)。頂点の \\( x = ${p} \\) は定義域内にあるため、最小値は \\( ${minVal} \\) です。`
+            };
+        },
+        math1_trigonometry: () => {
+            let b = rand(2, 4);
+            let c = rand(4, 6);
+            let cosA = -0.5; // 120度
+            let a2 = b*b + c*c - 2*b*c*cosA;
+            let a = Math.sqrt(a2);
+            return {
+                text: `\\(\\triangle\\text{ABC}\\)において、\\( b=${b}, c=${c}, A=120^\\circ \\) のとき、辺 \\( a \\) の長さを求めよ。`,
+                correct: `\\( ${a} \\)`,
+                choices: [
+                    `\\( ${a} \\)`,
+                    `\\( ${a + 2} \\)`,
+                    `\\( \\sqrt{${a2 - 5}} \\)`,
+                    `\\( ${Math.max(1, a - 1)} \\)`
+                ],
+                explanation: `【解説】余弦定理 \\( a^2 = b^2 + c^2 - 2bc\\cos A \\) より、\\( a^2 = ${b}^2 + ${c}^2 - 2(${b})(${c})(-\\frac{1}{2}) = ${a2} \\)。よって \\( a = ${a} \\) です。`
+            };
+        },
+        mathA_prob: () => {
+            let sum = rand(4, 8);
+            let count = 0;
+            for(let i=1; i<=6; i++){
+                for(let j=1; j<=6; j++){
+                    if(i+j === sum) count++;
+                }
             }
-        ],
-        math1_quadratic: [
-            {
-                text: "関数 \\( y = x^2 - 4x + 3 \\ (0 \\leqq x \\leqq 3) \\) の最小値を求めよ。",
-                choices: [ { text: "\\( -1 \\)", isCorrect: true }, { text: "\\( 3 \\)", isCorrect: false }, { text: "\\( 0 \\)", isCorrect: false }, { text: "\\( 1 \\)", isCorrect: false } ],
-                explanation: "【解説】平方完成すると \\( y = (x-2)^2 - 1 \\)。定義域に頂点 \\( x=2 \\) が含まれるため、最小値は \\( -1 \\) です。"
-            },
-            {
-                text: "関数 \\( y = -x^2 + 2x + 2 \\ (-1 \\leqq x \\leqq 2) \\) の最大値を求めよ。",
-                choices: [ { text: "\\( 3 \\)", isCorrect: true }, { text: "\\( 2 \\)", isCorrect: false }, { text: "\\( -1 \\)", isCorrect: false }, { text: "\\( 6 \\)", isCorrect: false } ],
-                explanation: "【解説】\\( y = -(x-1)^2 + 3 \\)。上に凸の放物線で、頂点 \\( x=1 \\) が定義域内にあるため、最大値は \\( 3 \\) です。"
-            },
-            {
-                text: "2次方程式 \\( x^2 - 6x + k = 0 \\) が異なる2つの実数解を持つとき、定数 \\( k \\) の値の範囲を求めよ。",
-                choices: [ { text: "\\( k < 9 \\)", isCorrect: true }, { text: "\\( k > 9 \\)", isCorrect: false }, { text: "\\( k \\leqq 9 \\)", isCorrect: false }, { text: "\\( k = 9 \\)", isCorrect: false } ],
-                explanation: "【解説】判別式 \\( D > 0 \\) を使います。\\( D/4 = (-3)^2 - 1 \\cdot k = 9 - k > 0 \\) より \\( k < 9 \\) です。"
-            }
-        ],
-        math1_trigonometry: [
-            {
-                text: "△ABCにおいて、\\( b=3, c=5, A=120^\\circ \\) のとき、辺 \\( a \\) の長さを求めよ。",
-                choices: [ { text: "\\( 7 \\)", isCorrect: true }, { text: "\\( \\sqrt{19} \\)", isCorrect: false }, { text: "\\( 8 \\)", isCorrect: false }, { text: "\\( \\sqrt{34} \\)", isCorrect: false } ],
-                explanation: "【解説】余弦定理 \\( a^2 = b^2 + c^2 - 2bc \\cos A \\) より、\\( 9 + 25 - 2(3)(5)(-\\frac{1}{2}) = 49 \\)、よって \\( a=7 \\)。"
-            },
-            {
-                text: "\\( 0^\\circ \\leqq \\theta \\, \\leqq 180^\\circ \\) で、\\( \\sin\\theta = \\frac{2}{3} \\) のとき、\\( \\cos\\theta \\) の値を求めよ（ただし鈍角とする）。",
-                choices: [ { text: "\\( -\\frac{\\sqrt{5}}{3} \\)", isCorrect: true }, { text: "\\( \\frac{\\sqrt{5}}{3} \\)", isCorrect: false }, { text: "\\( -\\frac{1}{3} \\)", isCorrect: false }, { text: "\\( \\frac{1}{3} \\)", isCorrect: false } ],
-                explanation: "【解説】\\( \\sin^2\\theta + \\cos^2\\theta = 1 \\) より \\( \\cos^2\\theta = 1 - \\frac{4}{9} = \\frac{5}{9} \\)。鈍角なので \\( \\cos\\theta < 0 \\) より \\( -\\frac{\\sqrt{5}}{3} \\)。"
-            }
-        ],
-        mathA_prob: [
-            {
-                text: "さいころを2回投げるとき、目の和が 5 になる確率を求めよ。",
-                choices: [ { text: "\\( \\frac{1}{9} \\)", isCorrect: true }, { text: "\\( \\frac{1}{12} \\)", isCorrect: false }, { text: "\\( \\frac{5}{36} \\)", isCorrect: false }, { text: "\\( \\frac{1}{6} \\)", isCorrect: false } ],
-                explanation: "【解説】(1,4),(2,3),(3,2),(4,1) の4通り。\\( \\frac{4}{36} = \\frac{1}{9} \\) です。"
-            },
-            {
-                text: "赤玉3個、白玉2個が入った袋から同時に2個の玉を取り出すとき、2個とも赤玉である確率を求めよ。",
-                choices: [ { text: "\\( \\frac{3}{10} \\)", isCorrect: true }, { text: "\\( \\frac{3}{20} \\)", isCorrect: false }, { text: "\\( \\frac{9}{25} \\)", isCorrect: false }, { text: "\\( \\frac{1}{5} \\)", isCorrect: false } ],
-                explanation: "【解説】全体は \\( {}_5\\mathrm{C}_2 = 10 \\) 通り。赤2個は \\( {}_3\\mathrm{C}_2 = 3 \\) 通り。よって \\( \\frac{3}{10} \\) です。"
-            }
-        ],
-        math2_algebra: [
-            {
-                text: "円 \\( x^2 + y^2 = 5 \\) と直線 \\( y = 2x \\) の交点のうち、第1象限にある点の \\( x \\) 座標を求めよ。",
-                choices: [ { text: "\\( \\frac{\\sqrt{5}}{5} \\)", isCorrect: true }, { text: "\\( 1 \\)", isCorrect: false }, { text: "\\( \\sqrt{5} \\)", isCorrect: false }, { text: "\\( \\frac{1}{2} \\)", isCorrect: false } ],
-                explanation: "【解説】\\( y=2x \\) を代入すると \\( 5x^2 = 5 \\Rightarrow x^2 = 1 \\)。第1象限なので \\( x=1 \\) ですが、式を \\( x^2+(2x)^2=5 \\Rightarrow 5x^2=5 \\Rightarrow x=1, y=2 \\)。あ、選択肢に合わせて修正：座標 \\( (1, 2) \\) の \\( x \\) 座標なので \\( 1 \\)。"
-            }
-        ],
-        math2_functions: [
-            {
-                text: "\\( \\log_2 8 + \\log_3 9 \\) を計算せよ。",
-                choices: [ { text: "\\( 5 \\)", isCorrect: true }, { text: "\\( 6 \\)", isCorrect: false }, { text: "\\( 17 \\)", isCorrect: false }, { text: "\\( 7 \\)", isCorrect: false } ],
-                explanation: "【解説】\\( \\log_2 2^3 = 3 \\)、\\( \\log_3 3^2 = 2 \\) なので、\\( 3 + 2 = 5 \\) です。"
-            },
-            {
-                text: "\\( \\log_2 x = 3 \\) を満たす \\( x \\) の値を求めよ。",
-                choices: [ { text: "\\( 8 \\)", isCorrect: true }, { text: "\\( 6 \\)", isCorrect: false }, { text: "\\( 9 \\)", isCorrect: false }, { text: "\\( 3 \\)", isCorrect: false } ],
-                explanation: "【解説】対数の定義より \\( x = 2^3 = 8 \\) です。"
-            }
-        ],
-        math2_calculus: [
-            {
-                text: "関数 \\( f(x) = x^3 - 3x^2 + 2 \\) の導関数 \\( f'(x) \\) を求めよ。",
-                choices: [ { text: "\\( 3x^2 - 6x \\)", isCorrect: true }, { text: "\\( 3x^2 - 3x \\)", isCorrect: false }, { text: "\\( x^2 - 6x \\)", isCorrect: false }, { text: "\\( 3x^2 - 6x + 2 \\)", isCorrect: false } ],
-                explanation: "【解説】各項を微分します。定数項 \\( 2 \\) は \\( 0 \\) になるため、\\( 3x^2 - 6x \\) です。"
-            }
-        ],
-        mathB_seq: [
-            {
-                text: "初項 2, 公比 3 の等比数列の第 4 項を求めよ。",
-                choices: [ { text: "\\( 54 \\)", isCorrect: true }, { text: "\\( 18 \\)", isCorrect: false }, { text: "\\( 162 \\)", isCorrect: false }, { text: "\\( 24 \\)", isCorrect: false } ],
-                explanation: "【解説】一般項 \\( a_n = ar^{n-1} \\) より、\\( 2 \\times 3^3 = 54 \\) です。"
-            },
-            {
-                text: "初項 3, 公差 4 の等差数列の第 10 項を求めよ。",
-                choices: [ { text: "\\( 39 \\)", isCorrect: true }, { text: "\\( 43 \\)", isCorrect: false }, { text: "\\( 36 \\)", isCorrect: false }, { text: "\\( 40 \\)", isCorrect: false } ],
-                explanation: "【解説】\\( a_{10} = 3 + (10-1) \\times 4 = 3 + 36 = 39 \\) です。"
-            }
-        ],
-        mathC_vec: [
-            {
-                text: "\\( \\vec{a} = (2, 1), \\vec{b} = (-1, 3) \\) のとき、内積 \\( \\vec{a} \\cdot \\vec{b} \\) を求めよ。",
-                choices: [ { text: "\\( 1 \\)", isCorrect: true }, { text: "\\( -1 \\)", isCorrect: false }, { text: "\\( 5 \\)", isCorrect: false }, { text: "\\( -5 \\)", isCorrect: false } ],
-                explanation: "【解説】成分同士の積の和：\\( 2 \\times (-1) + 1 \\times 3 = 1 \\) です。"
-            },
-            {
-                text: "2つのベクトル \\( \\vec{a} = (1, 2) \\), \\( \\vec{b} = (x, -2) \\) が垂直であるとき、\\( \\x \\) の値を求めよ。",
-                choices: [ { text: "\\( 4 \\)", isCorrect: true }, { text: "\\( -4 \\)", isCorrect: false }, { text: "\\( 2 \\)", isCorrect: false }, { text: "\\( -2 \\)", isCorrect: false } ],
-                explanation: "【解説】垂直条件は内積が 0。\\( 1 \\cdot x + 2 \\cdot (-2) = 0 \\Rightarrow x - 4 = 0 \\Rightarrow x = 4 \\)。"
-            }
-        ]
+            // 簡易的に分数文字列を作る
+            let gcd = (x, y) => y == 0 ? x : gcd(y, x % y);
+            let g = gcd(count, 36);
+            let n = count / g, d = 36 / g;
+            return {
+                text: `さいころを2回投げるとき、目の和が \\( ${sum} \\) になる確率を求めよ。`,
+                correct: `\\( \\frac{${n}}{${d}} \\)`,
+                choices: [
+                    `\\( \\frac{${n}}{${d}} \\)`,
+                    `\\( \\frac{${n+1}}{${d}} \\)`,
+                    `\\( \\frac{1}{${Math.max(2, d-3)}} \\)`,
+                    `\\( \\frac{${Math.max(1, n-1)}}{${d}} \\)`
+                ],
+                explanation: `【解説】目の和が ${sum} になる組み合わせは全部で ${count} 通りあります。全体は 36 通りなので、確率は \\( \\frac{${count}}{36} = \\frac{${n}}{${d}} \\) です。`
+            };
+        },
+        math2_algebra: () => {
+            let r2 = rand(4, 10);
+            let m = rand(1, 3);
+            // y = mx, x^2 + y^2 = r2 => x^2(1+m^2) = r2 -> 調整
+            let x2 = 1;
+            let total = 1 + m*m;
+            let r_sq = total * x2;
+            return {
+                text: `円 \\( x^2 + y^2 = ${r_sq} \\) と直線 \\( y = ${m}x \\) の第1象限の交点の \\( x \\) 座標を求めよ。`,
+                correct: `\\( ${x2} \\)`,
+                choices: [
+                    `\\( ${x2} \\)`,
+                    `\\( ${x2 + 1} \\)`,
+                    `\\( \\sqrt{${r_sq}} \\)`,
+                    `\\( \\frac{1}{${m}} \\)`
+                ],
+                explanation: `【解説】\\( y=${m}x \\) を円の式に代入すると \\( x^2 + (${m}x)^2 = ${r_sq} \\) より \\( ${total}x^2 = ${r_sq} \\)。第1象限なので \\( x = ${x2} \\) です。`
+            };
+        },
+        math2_functions: () => {
+            let base = rand(2, 4);
+            let p1 = rand(2, 4);
+            let p2 = rand(2, 3);
+            let v1 = Math.pow(base, p1);
+            let v2 = Math.pow(base, p2);
+            let ans = p1 + p2;
+            return {
+                text: `\\( \\log_{${base}} ${v1} + \\log_{${base}} ${v2} \\) を計算せよ。`,
+                correct: `\\( ${ans} \\)`,
+                choices: [
+                    `\\( ${ans} \\)`,
+                    `\\( ${ans + 1} \\)`,
+                    `\\( ${ans * 2} \\)`,
+                    `\\( ${Math.max(1, ans - 1)} \\)`
+                ],
+                explanation: `【解説】底が同じ対数の和は真数の積になります。\\( \\log_{${base}} (${v1} \\times ${v2}) = \\log_{${base}} ${v1*v2} = ${ans} \\) です。`
+            };
+        },
+        math2_calculus: () => {
+            let a = rand(2, 4);
+            let b = rand(2, 5);
+            return {
+                text: `関数 \\( f(x) = x^3 - ${a}x^2 + ${b} \\) の導関数 \\( f'(x) \\) を求めよ。`,
+                correct: `\\( 3x^2 - ${2*a}x \\)`,
+                choices: [
+                    `\\( 3x^2 - ${2*a}x \\)`,
+                    `\\( 3x^2 - ${a}x \\)`,
+                    `\\( x^2 - ${2*a}x \\)`,
+                    `\\( 3x^2 - ${2*a}x + ${b} \\)`
+                ],
+                explanation: `【解説】各項を微分します。\\( (x^3)' = 3x^2 \\)、\\( (-${a}x^2)' = -${2*a}x \\)。定数項は消えるため \\( 3x^2 - ${2*a}x \\) です。`
+            };
+        },
+        mathB_seq: () => {
+            let a = rand(1, 4);
+            let d = rand(2, 5);
+            let n = 10;
+            let ans = a + (n - 1) * d;
+            return {
+                text: `初項 \\( ${a} \\)、公差 \\( ${d} \\) の等差数列の第 \\( ${n} \\) 項を求めよ。`,
+                correct: `\\( ${ans} \\)`,
+                choices: [
+                    `\\( ${ans} \\)`,
+                    `\\( ${ans + d} \\)`,
+                    `\\( ${ans - d} \\)`,
+                    `\\( ${a + n * d} \\)`
+                ],
+                explanation: `【解説】一般項は \\( a_n = a + (n-1)d \\) です。第${n}項は \\( ${a} + (${n}-1)\\times ${d} = ${ans} \\) となります。`
+            };
+        },
+        mathC_vec: () => {
+            let x1 = rand(1, 3);
+            let y1 = rand(1, 3);
+            let y2 = rand(1, 3);
+            let x2 = - (y1 * y2) / x1; // 垂直条件: x1*x2 + y1*y2 = 0 に調整
+            // 整数になるように作り直す
+            let k = rand(1, 2);
+            let X1 = k * y2, Y1 = k;
+            let X2 = -Y1, Y2 = X1; // 内積が 0 になる組み合わせ
+            return {
+                text: `2つのベクトル \\( \\vec{a} = (${X1}, ${Y1}) \\), \\( \\vec{b} = (x, ${Y2}) \\) が垂直であるとき、\\( x \\) の値を求めよ。`,
+                correct: `\\( ${X2} \\)`,
+                choices: [
+                    `\\( ${X2} \\)`,
+                    `\\( ${X2 + 2} \\)`,
+                    `\\( ${-X2} \\)`,
+                    `\\( 0 \\)`
+                ],
+                explanation: `【解説】垂直な2つのベクトルの内積は 0 になります。\\( ${X1} \\cdot x + ${Y1} \\cdot ${Y2} = 0 \\) を解くと \\( x = ${X2} \\) です。`
+            };
+        }
     };
 
     let currentTopic = '';
@@ -270,16 +304,16 @@
     let currentQ = null;
 
     function loadData() {
-        let data = localStorage.getItem('math_app_data_v5');
+        let data = localStorage.getItem('math_app_data_v6');
         if (!data) {
             data = { score: 10, solved: 0, mistakes: [] };
-            localStorage.setItem('math_app_data_v5', JSON.stringify(data));
+            localStorage.setItem('math_app_data_v6', JSON.stringify(data));
         }
         return JSON.parse(data);
     }
 
     function saveData(data) {
-        localStorage.setItem('math_app_data_v5', JSON.stringify(data));
+        localStorage.setItem('math_app_data_v6', JSON.stringify(data));
     }
 
     function updateDashboard() {
@@ -296,26 +330,37 @@
     }
 
     function loadNewQuestion() {
-        const list = questionDatabase[currentTopic];
-        if (!list || list.length === 0) {
-            alert("この単元の問題は準備中です！");
+        const generator = generators[currentTopic];
+        if (!generator) {
+            alert("この単元の問題ジェネレーターは準備中です！");
             return;
         }
 
-        // 完全ランダムで問題を選択
-        const randomIndex = Math.floor(Math.random() * list.length);
-        currentQ = list[randomIndex];
+        // 毎回その場で完全に新しい数値を自動生成
+        const rawQ = generator();
+        
+        let choicesArr = [
+            { text: rawQ.correct, isCorrect: true },
+            { text: rawQ.choices[1], isCorrect: false },
+            { text: rawQ.choices[2], isCorrect: false },
+            { text: rawQ.choices[3], isCorrect: false }
+        ];
+        // 選択肢をシャッフル
+        choicesArr.sort(() => Math.random() - 0.5);
 
-        // 選択肢も毎回シャッフル
-        let shuffledChoices = [...currentQ.choices].sort(() => Math.random() - 0.5);
+        currentQ = {
+            text: rawQ.text,
+            choices: choicesArr,
+            explanation: rawQ.explanation
+        };
 
         let html = `
-            <div class="badge">単元：${currentTopicName}</div>
+            <div class="badge">単元：${currentTopicName}（自動生成・初見問題）</div>
             <p style="font-size: 18px; font-weight: bold; margin-top: 10px;">${currentQ.text}</p>
             <div class="grid">
         `;
 
-        shuffledChoices.forEach(choice => {
+        currentQ.choices.forEach(choice => {
             html += `<button class="btn-secondary" onclick='handleAnswer(${choice.isCorrect})'>${choice.text}</button>`;
         });
         html += `</div>`;
@@ -363,7 +408,7 @@
 
     function resetData() {
         if (confirm("学習データをリセットしますか？")) {
-            localStorage.removeItem('math_app_data_v5');
+            localStorage.removeItem('math_app_data_v6');
             updateDashboard();
             alert("リセットしました。");
         }
